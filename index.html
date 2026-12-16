@@ -160,6 +160,152 @@
       html[lang="kn"] .font-script {
         font-family: "Noto Sans Kannada", sans-serif;
       }
+
+      html,
+      body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      img,
+      iframe {
+        max-width: 100%;
+      }
+
+      @media (max-width: 640px) {
+        #languageToggle {
+          top: max(0.5rem, env(safe-area-inset-top));
+          right: max(0.5rem, env(safe-area-inset-right));
+        }
+
+        #languageToggle button {
+          min-height: 2.5rem;
+          padding-inline: 0.7rem;
+        }
+
+        #entryContent {
+          padding-inline: 1rem;
+        }
+
+        #entryContent > div {
+          width: 100%;
+          max-width: 34rem;
+          padding: clamp(1.25rem, 6vw, 2rem);
+        }
+
+        #entryContent h1 {
+          font-size: clamp(2.25rem, 10vw, 3.25rem);
+          line-height: 1.15;
+          letter-spacing: 0.02em;
+          overflow-wrap: anywhere;
+        }
+
+        #openBtn {
+          max-width: 100%;
+          padding: 0.9rem 1.1rem;
+          font-size: 1rem;
+          letter-spacing: 0.12em;
+        }
+
+        #mainContent section {
+          scroll-margin-top: 1rem;
+        }
+
+        #mainContent section:first-child > div.relative {
+          margin-top: 2rem;
+        }
+
+        #mainContent section:first-child h1 {
+          font-size: clamp(3.1rem, 14vw, 5rem);
+          line-height: 1.1;
+          overflow-wrap: anywhere;
+        }
+
+        #mainContent section:first-child h1 span {
+          display: inline;
+        }
+
+        #mainContent section:first-child .tracking-\[0\.3em\] {
+          letter-spacing: 0.16em;
+          font-size: 0.78rem;
+        }
+
+        #countdownSection,
+        #countdownClock > div {
+          padding-inline: 0.5rem;
+        }
+
+        #countdownClock {
+          gap: 0.5rem;
+        }
+
+        #countdownClock > div > span:first-child {
+          font-size: clamp(1.5rem, 8vw, 2.25rem);
+        }
+
+        #countdownClock > div > span:last-child {
+          font-size: 0.62rem;
+          letter-spacing: 0.04em;
+        }
+
+        #storySection .couple-card,
+        #storySection .couple-card p {
+          max-width: 100%;
+        }
+
+        #storySection .couple-card img {
+          object-position: center;
+        }
+
+        #mainContent .timeline-item {
+          margin-bottom: 3rem;
+        }
+
+        #mainContent .timeline-item h3 {
+          font-size: clamp(1.65rem, 8vw, 2rem);
+          line-height: 1.2;
+        }
+
+        #mainContent .timeline-item p {
+          overflow-wrap: anywhere;
+        }
+
+        #mainContent .timeline-item .scale-105 {
+          transform: none;
+        }
+
+        #mainContent .venue-card > div {
+          padding: clamp(1rem, 5vw, 2rem);
+        }
+
+        #mainContent iframe {
+          min-height: 15rem;
+        }
+
+        #mainContent footer h2 {
+          font-size: clamp(2rem, 9vw, 2.5rem);
+        }
+      }
+
+      @media (max-width: 380px) {
+        #mainContent section:first-child h1 {
+          font-size: 2.9rem;
+        }
+
+        #countdownClock {
+          gap: 0.35rem;
+        }
+
+        #countdownClock > div {
+          padding: 0.75rem 0.25rem;
+        }
+
+        #languageToggle button {
+          padding-inline: 0.55rem;
+          font-size: 0.68rem;
+        }
+      }
     </style>
   </head>
 
