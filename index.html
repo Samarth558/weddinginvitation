@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Lato:wght@300;400&family=Noto+Sans+Kannada:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Serif+Kannada:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -25,6 +25,8 @@
                 100: "#eef1e7",
               },
               gold: {
+                200: "#f1e8cc",
+                300: "#e7d8af",
                 400: "#c9ad70",
                 500: "#b79a5b",
                 600: "#937947",
@@ -34,7 +36,7 @@
             },
             fontFamily: {
               script: ["Great Vibes", "cursive"],
-              serif: ["Playfair Display", "serif"],
+              serif: ["Cormorant Garamond", "serif"],
               sans: ["Lato", "sans-serif"],
             },
           },
@@ -138,7 +140,7 @@
         background: radial-gradient(
           circle,
           rgba(212, 175, 55, 0.4) 0%,
-          rgba(74, 4, 4, 0) 70%
+          rgba(52, 72, 59, 0) 70%
         );
         mix-blend-mode: screen;
         opacity: 0;
@@ -146,8 +148,9 @@
 
       html[lang="kn"] .font-serif,
       html[lang="kn"] .font-sans,
-      html[lang="kn"] .font-script {
-        font-family: "Noto Sans Kannada", sans-serif;
+      html[lang="kn"] .font-script,
+      html[lang="kn"] .cover-card {
+        font-family: "Noto Serif Kannada", serif;
       }
 
       html,
@@ -156,6 +159,42 @@
         max-width: 100%;
         overflow-x: hidden;
       }
+
+      #mainContent > section { position: relative; }
+      #mainContent > section:not(:first-child)::before {
+        content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+        width: 3.25rem; height: 2px; background: #c9ad70; z-index: 2;
+      }
+      .gallery-slider {
+        display: flex; gap: 1rem; overflow-x: auto; padding: 0.25rem 0.1rem 1rem;
+        scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+      }
+      .gallery-slide { flex: 0 0 88%; height: clamp(17rem, 68vw, 25rem); object-fit: cover; scroll-snap-align: center; }
+      .hero-names { display: flex; flex-direction: column; align-items: center; gap: 0; line-height: 0.94; }
+      .hero-names .hero-ampersand { color: #d5bb78; font-size: 0.68em; line-height: 1.05; }
+      .hero-toran { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: clamp(4.5rem, 16vw, 8rem); color: #d5bb78; }
+      .section-cream { background: #f8f7ef; color: #26392e; }
+      .section-green { background: #34483b; color: #fff4d4; }
+      .event-icon { width: 3rem; height: 3rem; border: 1px solid #c9ad70; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; color: #e1c77f; margin-bottom: 0.8rem; }
+      .couple-photo-frame {
+        position: relative; width: clamp(14rem, 23vw, 18rem); aspect-ratio: 4 / 5;
+        margin-inline: auto; padding: 4px; overflow: hidden;
+        border: 1px solid #b79a5b; border-radius: 50% 50% 0.9rem 0.9rem / 21% 21% 0.9rem 0.9rem;
+        background: #f8f7ef; box-shadow: 0 12px 28px rgba(35, 48, 38, 0.2);
+      }
+      .couple-photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+      #storySection .groom-photo { object-position: 43% 50%; }
+      #storySection .bride-photo { object-position: 50% 42%; }
+
+      #musicControl {
+        position: fixed; right: max(16px, env(safe-area-inset-right));
+        bottom: max(16px, env(safe-area-inset-bottom)); z-index: 80;
+        width: 44px; height: 44px; border: 1px solid #b79a5b;
+        background: #f8f7ef; color: #34483b; box-shadow: 0 3px 12px rgba(18, 35, 24, 0.28);
+      }
+      #musicControl i { color: #34483b; }
+      #mainContent footer { padding-bottom: max(4.5rem, calc(16px + env(safe-area-inset-bottom) + 44px)); }
 
       img,
       iframe {
@@ -260,9 +299,11 @@
           transform: none;
         }
 
-        #storySection .couple-card > div:first-child {
-          width: clamp(7.5rem, 39vw, 12rem);
-          height: clamp(7.5rem, 39vw, 12rem);
+        #storySection .couple-card > .couple-photo-frame {
+          width: clamp(7.75rem, 39vw, 10rem);
+          height: auto;
+          aspect-ratio: 4 / 5;
+          margin-bottom: 1rem;
         }
 
         #storySection .couple-card h3 {
@@ -276,12 +317,10 @@
           line-height: 1.5;
         }
 
-        #storySection .couple-card img {
-          object-position: center;
-        }
+        #storySection .couple-photo-frame img { width: 100%; height: 100%; }
 
         #mainContent .timeline-item {
-          margin-bottom: 3rem;
+          margin-bottom: 2rem;
         }
 
         #mainContent .timeline-item h3 {
@@ -304,6 +343,12 @@
         #mainContent iframe {
           min-height: 15rem;
         }
+        .gallery-slide { flex-basis: 88%; height: clamp(18rem, 82vw, 24rem); }
+        #heroSection { min-height: 100svh; padding: 6rem 0 5rem; }
+        #heroSection > .hero-content { margin-top: 1rem; padding-bottom: 2rem; }
+        #heroSection h1 { font-size: clamp(3.15rem, 14vw, 4.6rem); }
+        #mainContent section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+        #mainContent #heroSection { padding-top: 6rem; padding-bottom: 5rem; }
 
         #mainContent footer h2 {
           font-size: clamp(2rem, 9vw, 2.5rem);
@@ -346,6 +391,297 @@
           font-size: 0.68rem;
         }
       }
+
+      /* Traditional Karnataka wedding cover */
+      #entryContent {
+        padding: 6rem 1rem 1.5rem;
+      }
+
+      .cover-card {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        width: min(52vw, 680px);
+        min-height: min(77svh, 780px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(3.25rem, 9vh, 5.5rem) 3.25rem clamp(3.5rem, 10vh, 6.8rem);
+        overflow: hidden;
+        border: 2px solid #c9ad70;
+        border-radius: 50% 50% 1.1rem 1.1rem / 17% 17% 1.1rem 1.1rem;
+        background:
+          radial-gradient(ellipse at 50% 9%, rgba(255,255,255,.88), transparent 42%),
+          linear-gradient(145deg, #fbfaf2, #f2f0e3 75%, #e9eddf);
+        box-shadow: 0 25px 65px rgba(10, 25, 16, 0.45), inset 0 0 32px rgba(201, 173, 112, 0.12);
+        color: #34483b;
+        font-family: "Cormorant Garamond", serif;
+        transform: none;
+        transition: none;
+      }
+
+      .cover-card::before {
+        position: absolute;
+        z-index: -1;
+        inset: 12px;
+        border: 1px solid rgba(183, 154, 91, 0.76);
+        border-radius: inherit;
+        content: "";
+        pointer-events: none;
+      }
+
+      .cover-card::after {
+        position: absolute;
+        z-index: -1;
+        inset: 19px;
+        border: 1px solid rgba(183, 154, 91, 0.24);
+        border-radius: inherit;
+        content: "";
+        pointer-events: none;
+      }
+
+      .cover-ganesha {
+        width: clamp(3.25rem, 6vw, 4.6rem);
+        height: auto;
+        margin-bottom: 0.45rem;
+        color: #b18a43;
+        filter: drop-shadow(0 2px 4px rgba(147, 121, 71, 0.24));
+      }
+
+      .cover-kicker {
+        margin: 0 0 0.9rem;
+        color: #7e6840;
+        font-size: clamp(1.25rem, 2.1vw, 1.85rem);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+
+      .cover-invite-line {
+        max-width: 28rem;
+        margin: 0 0 1.1rem;
+        color: #536851;
+        font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+        line-height: 1.3;
+      }
+
+      .cover-names {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0;
+        color: #354b3d;
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(3.5rem, 7vw, 6rem);
+        font-weight: 400;
+        line-height: 0.91;
+        text-shadow: 0 2px 0 rgba(255,255,255,.8), 0 5px 18px rgba(52,72,59,.12);
+      }
+
+      .cover-ampersand {
+        display: block;
+        margin: 0.15rem 0 0.08rem;
+        color: #bd9d5f;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 0.6em;
+        font-style: italic;
+        line-height: 0.9;
+      }
+
+      .cover-date-city {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.4rem 0.65rem;
+        margin: 1.4rem 0 0;
+        color: #536851;
+        font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      .cover-date-city .cover-separator {
+        color: #b18a43;
+      }
+
+      .cover-seal {
+        display: grid;
+        width: 5.25rem;
+        height: 5.25rem;
+        flex: 0 0 auto;
+        place-items: center;
+        margin-top: 1.25rem;
+        border: 3px double #ead8aa;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 28%, #718a70, #405b47 72%);
+        box-shadow: 0 0 0 4px #b99a5c, 0 7px 18px rgba(21, 39, 26, .32), inset 0 2px 7px rgba(255,255,255,.2);
+        color: #fff4d4;
+        cursor: pointer;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.55rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .cover-seal:hover,
+      .cover-seal:focus-visible {
+        transform: scale(1.06);
+        box-shadow: 0 0 0 5px #c9ad70, 0 9px 22px rgba(21, 39, 26, .35);
+      }
+
+      .cover-seal:focus-visible,
+      #languageToggle button:focus-visible {
+        outline: 3px solid #fff4d4;
+        outline-offset: 4px;
+      }
+
+      .cover-tap-hint {
+        position: absolute;
+        right: 1rem;
+        bottom: 1.8rem;
+        left: 1rem;
+        margin: 0;
+        color: #856c3e;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-shadow: 0 1px rgba(255,255,255,.75);
+      }
+
+      .cover-toran {
+        position: absolute;
+        z-index: 102;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: clamp(5.25rem, 11vh, 8rem);
+        overflow: visible;
+        pointer-events: none;
+        filter: drop-shadow(0 3px 5px rgba(17, 31, 20, .22));
+      }
+
+      .cover-side-lamp {
+        position: absolute;
+        z-index: 102;
+        bottom: 9vh;
+        width: clamp(4.5rem, 8vw, 7.5rem);
+        height: auto;
+        color: #dfc17b;
+        filter: drop-shadow(0 4px 12px rgba(5, 18, 10, .55));
+        pointer-events: none;
+      }
+
+      .cover-side-lamp-left { left: 5vw; }
+      .cover-side-lamp-right { right: 5vw; transform: scaleX(-1); }
+
+      .cover-petal {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 0C5 10 0 20 15 30 30 20 25 10 15 0Z' fill='%23f5b8ad' fill-opacity='.8'/%3E%3C/svg%3E");
+      }
+
+      #musicControl {
+        border: 1px solid #ead8aa;
+        color: #34483b;
+      }
+
+      @media (max-width: 640px) {
+        #entryContent {
+          justify-content: center;
+          padding: max(5rem, calc(env(safe-area-inset-top) + 4.4rem)) 0.5rem 1rem;
+        }
+
+        #entryContent .cover-card {
+          width: calc(100vw - clamp(3.6rem, 18vw, 5.4rem));
+          max-width: 26rem;
+          min-height: min(74svh, 690px);
+          padding: 4.3rem 1rem 5.3rem;
+          border-radius: 50% 50% 1rem 1rem / 10% 10% 1rem 1rem;
+        }
+
+        .cover-ganesha {
+          width: 3rem;
+          margin-bottom: 0.15rem;
+        }
+
+        .cover-kicker {
+          margin-bottom: 0.5rem;
+          font-size: clamp(1.15rem, 5vw, 1.5rem);
+        }
+
+        .cover-invite-line {
+          max-width: 17rem;
+          margin-bottom: 0.85rem;
+          font-size: clamp(0.98rem, 4vw, 1.25rem);
+        }
+
+        #entryContent .cover-names {
+          font-size: clamp(3.2rem, 16vw, 4.65rem);
+          line-height: 0.88;
+        }
+
+        .cover-ampersand {
+          margin: 0.16rem 0 0.08rem;
+          font-size: 0.55em;
+        }
+
+        .cover-date-city {
+          max-width: 17rem;
+          margin-top: 1.05rem;
+          gap: 0.2rem 0.45rem;
+          font-size: clamp(0.95rem, 4vw, 1.15rem);
+          line-height: 1.2;
+        }
+
+        #entryContent .cover-seal {
+          width: 4.6rem;
+          height: 4.6rem;
+          margin-top: 1.05rem;
+          padding: 0;
+          font-size: 1.35rem;
+        }
+
+        .cover-tap-hint {
+          bottom: 1.35rem;
+          font-size: 0.9rem;
+        }
+
+        .cover-side-lamp {
+          bottom: 5.5vh;
+          width: clamp(2.2rem, 10vw, 3.3rem);
+          opacity: 0.9;
+        }
+
+        .cover-side-lamp-left { left: 0.15rem; }
+        .cover-side-lamp-right { right: 0.15rem; }
+
+        #languageToggle {
+          top: max(0.5rem, env(safe-area-inset-top));
+          right: max(0.5rem, env(safe-area-inset-right));
+          z-index: 120;
+        }
+
+        #languageToggle button {
+          color: #fff4d4;
+        }
+
+        #languageToggle button[aria-pressed="true"] {
+          color: #34483b;
+        }
+      }
+
+      @media (min-width: 640px) { .gallery-slide { flex-basis: 48%; } }
+      @media (min-width: 1024px) { .gallery-slide { flex-basis: 32%; } }
+
+      @media (max-width: 360px) {
+        #entryContent .cover-card {
+          width: calc(100vw - 3rem);
+          min-height: 72svh;
+          padding-inline: 0.75rem;
+        }
+
+        #entryContent .cover-names { font-size: 3.15rem; }
+        .cover-side-lamp { width: 2rem; opacity: 0.75; }
+      }
     </style>
   </head>
 
@@ -354,7 +690,7 @@
   >
     <div
       id="languageToggle"
-      class="fixed top-4 right-4 z-[120] flex items-center gap-1 rounded-full border border-gold-500/60 bg-royal-900/90 p-1 shadow-lg backdrop-blur-sm"
+      class="absolute top-4 right-4 z-[120] flex items-center gap-1 rounded-full border border-gold-500/60 bg-royal-900/90 p-1 shadow-lg backdrop-blur-sm"
       role="group"
       aria-label="Choose language"
     >
@@ -376,21 +712,18 @@
       </button>
     </div>
 
+    <div id="contentLanguageToggle" data-language-group role="group" aria-label="Choose language" class="sticky top-0 z-40 flex justify-end gap-1 border-b border-gold-500/40 bg-royal-900/95 px-4 py-2 backdrop-blur-sm">
+      <button type="button" data-language="en" aria-pressed="true" class="rounded-full px-3 py-1.5 text-xs font-bold text-gold-300">English</button>
+      <button type="button" data-language="kn" aria-pressed="false" class="rounded-full px-3 py-1.5 text-xs font-bold text-gold-300">ಕನ್ನಡ</button>
+    </div>
+
     <!-- Audio Player -->
     <audio id="weddingMusic" loop preload="none">
       <source src="Kesariya.mpeg" type="audio/mpeg" />
     </audio>
-
-    <div
-      id="musicControl"
-      class="fixed bottom-6 right-6 z-50 cursor-pointer hidden"
-    >
-      <div
-        class="w-12 h-12 rounded-full bg-gold-500 flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300 animate-pulse"
-      >
-        <i id="musicIcon" class="fas fa-music text-royal-900"></i>
-      </div>
-    </div>
+    <button id="musicControl" type="button" aria-label="Mute music" data-i18n-aria="muteMusic" aria-controls="weddingMusic" class="hidden flex items-center justify-center rounded-full transition-transform duration-300 hover:scale-105">
+      <i id="musicIcon" class="fas fa-volume-high" aria-hidden="true"></i>
+    </button>
 
     <!-- ==================== CINEMATIC CURTAIN ENTRY ==================== -->
     <div
@@ -432,51 +765,93 @@
         </div>
       </div>
 
-      <!-- Entry Content (Floating on top) -->
+      <!-- Mango-leaf toran with marigold strings -->
+      <svg class="cover-toran" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <g id="mangoLeaf">
+            <path d="M0 0C-15-11-13-28 1-42C15-28 15-11 0 0Z" fill="#84966d" stroke="#d8c58c" stroke-width="1.5" />
+            <path d="M0-2L1-35" stroke="#e3d5a7" stroke-width="1" />
+          </g>
+          <g id="marigoldCluster" fill="#df9b38" stroke="#f0c56e" stroke-width="1.5">
+            <circle cx="0" cy="0" r="8"/><circle cx="-9" cy="7" r="7"/><circle cx="9" cy="7" r="7"/><circle cx="0" cy="15" r="7"/><circle cx="-5" cy="4" r="3" fill="#f6d58a" stroke="none"/>
+          </g>
+        </defs>
+        <path d="M0 24C180 24 190 94 360 94S540 24 720 24S900 94 1080 94S1260 24 1440 24" fill="none" stroke="#d5bb78" stroke-width="3" />
+        <path d="M0 31C180 31 190 101 360 101S540 31 720 31S900 101 1080 101S1260 31 1440 31" fill="none" stroke="#6d845f" stroke-width="7" stroke-dasharray="2 12" stroke-linecap="round" />
+        <use href="#mangoLeaf" x="70" y="34" transform="rotate(-18 70 34)"/><use href="#mangoLeaf" x="125" y="43" transform="rotate(18 125 43)"/>
+        <use href="#mangoLeaf" x="205" y="61" transform="rotate(-22 205 61)"/><use href="#mangoLeaf" x="265" y="81" transform="rotate(18 265 81)"/>
+        <use href="#mangoLeaf" x="335" y="94" transform="rotate(-16 335 94)"/><use href="#mangoLeaf" x="415" y="82" transform="rotate(18 415 82)"/>
+        <use href="#mangoLeaf" x="495" y="55" transform="rotate(-18 495 55)"/><use href="#mangoLeaf" x="570" y="35" transform="rotate(18 570 35)"/>
+        <use href="#mangoLeaf" x="650" y="25" transform="rotate(-15 650 25)"/><use href="#mangoLeaf" x="730" y="26" transform="rotate(16 730 26)"/>
+        <use href="#mangoLeaf" x="815" y="38" transform="rotate(-18 815 38)"/><use href="#mangoLeaf" x="890" y="62" transform="rotate(17 890 62)"/>
+        <use href="#mangoLeaf" x="970" y="86" transform="rotate(-18 970 86)"/><use href="#mangoLeaf" x="1050" y="98" transform="rotate(17 1050 98)"/>
+        <use href="#mangoLeaf" x="1135" y="86" transform="rotate(-18 1135 86)"/><use href="#mangoLeaf" x="1215" y="59" transform="rotate(18 1215 59)"/>
+        <use href="#mangoLeaf" x="1300" y="37" transform="rotate(-18 1300 37)"/><use href="#mangoLeaf" x="1370" y="29" transform="rotate(18 1370 29)"/>
+        <path d="M150 43V83M495 55V91M945 77V111M1290 38V79" stroke="#d5bb78" stroke-width="2"/>
+        <use href="#marigoldCluster" x="150" y="85"/><use href="#marigoldCluster" x="495" y="93"/><use href="#marigoldCluster" x="945" y="113"/><use href="#marigoldCluster" x="1290" y="81"/>
+      </svg>
+
+      <!-- Brass lamps flank the cover on every screen size -->
+      <svg class="cover-side-lamp cover-side-lamp-left" viewBox="0 0 120 250" fill="none" aria-hidden="true">
+        <path d="M60 61C43 39 53 19 60 7C68 20 77 40 60 61Z" fill="#f5cb77" stroke="#fff0bd" stroke-width="3"/>
+        <path d="M60 65V220M44 99H76M49 135H71M39 222H81L91 236H29L39 222Z" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M34 91C40 76 80 76 86 91C78 106 42 106 34 91Z" fill="#b8924e" stroke="#f1d99c" stroke-width="4"/>
+        <path d="M21 239H99" stroke="#f1d99c" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="38" cy="91" r="4" fill="#fff0bd"/><circle cx="60" cy="96" r="4" fill="#fff0bd"/><circle cx="82" cy="91" r="4" fill="#fff0bd"/>
+      </svg>
+      <svg class="cover-side-lamp cover-side-lamp-right" viewBox="0 0 120 250" fill="none" aria-hidden="true">
+        <path d="M60 61C43 39 53 19 60 7C68 20 77 40 60 61Z" fill="#f5cb77" stroke="#fff0bd" stroke-width="3"/>
+        <path d="M60 65V220M44 99H76M49 135H71M39 222H81L91 236H29L39 222Z" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M34 91C40 76 80 76 86 91C78 106 42 106 34 91Z" fill="#b8924e" stroke="#f1d99c" stroke-width="4"/>
+        <path d="M21 239H99" stroke="#f1d99c" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="38" cy="91" r="4" fill="#fff0bd"/><circle cx="60" cy="96" r="4" fill="#fff0bd"/><circle cx="82" cy="91" r="4" fill="#fff0bd"/>
+      </svg>
+
+      <!-- Mantap-shaped invitation cover -->
       <div
         id="entryContent"
         class="absolute inset-0 flex flex-col items-center justify-center z-[101] text-center px-4"
       >
-        <div
-          class="relative p-10 border-4 border-double border-gold-500/50 bg-black/50 rounded-lg shadow-2xl transform transition-transform hover:scale-105 duration-700"
-        >
-          <h2
-            class="font-script text-gold-400 text-4xl md:text-6xl mb-4 entry-text"
-          >
-            <span data-i18n="invited">You Are Invited</span>
-          </h2>
-          <h1
-            class="font-serif text-white text-5xl md:text-8xl font-bold mb-8 entry-text tracking-wider drop-shadow-lg"
-          >
-            <span data-i18n="coupleNames">Vijay Kumar & Soujanya</span>
+        <div id="coverCard" class="cover-card entry-text">
+          <svg class="cover-ganesha" viewBox="0 0 100 100" fill="none" role="img" aria-label="Ganesha">
+            <path d="M50 8L58 20L73 20L68 33C80 38 86 48 83 60L74 57C77 69 70 79 60 82L63 92L50 84L37 92L40 82C30 79 23 69 26 57L17 60C14 48 20 38 32 33L27 20L42 20L50 8Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M34 42C28 35 19 36 15 43C13 49 19 53 28 52M66 42C72 35 81 36 85 43C87 49 81 53 72 52" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M40 48C43 45 46 45 48 48M52 48C55 45 58 45 60 48M50 51C48 60 43 63 45 69C47 75 58 74 62 68" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M50 69C52 72 56 72 59 69M34 81H66M39 88H61" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="50" cy="29" r="3.5" fill="currentColor"/>
+          </svg>
+
+          <p class="cover-kicker" data-i18n="coverKicker">ಶುಭ ವಿವಾಹ</p>
+          <p class="cover-invite-line" data-i18n="coverInviteLine">Together with our families, we invite you</p>
+          <h1 class="cover-names" aria-label="Vijay Kumar and Soujanya" data-i18n-aria="coupleNames">
+            <span data-i18n="groomName">Vijay Kumar</span>
+            <span class="cover-ampersand" aria-hidden="true">&</span>
+            <span data-i18n="brideName">Soujanya</span>
           </h1>
+          <p class="cover-date-city">
+            <span data-i18n="coverDate">1 January 2027</span>
+            <span class="cover-separator" aria-hidden="true">•</span>
+            <span data-i18n="coverCity">Vikrampur • Athani • Belagavi</span>
+          </p>
 
           <button
             id="openBtn"
-            class="group relative px-10 py-5 bg-royal-900 border border-gold-500 text-gold-500 font-serif text-xl tracking-widest uppercase overflow-hidden shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300 hover:shadow-[0_0_40px_rgba(212,175,55,0.6)]"
+            type="button"
+            class="cover-seal"
+            aria-label="Open the wedding invitation"
+            data-i18n-aria="openInvitationAria"
           >
-            <span
-              class="relative z-10 group-hover:text-cream transition-colors duration-300"
-              ><span data-i18n="openInvitation">Open Invitation</span></span
-            >
-            <div
-              class="absolute inset-0 bg-gold-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out -z-0"
-            ></div>
+            V &amp; S
           </button>
+          <p class="cover-tap-hint" data-i18n="tapToBegin">Tap to begin</p>
         </div>
-
-        <p
-          class="mt-6 text-sm text-gold-300 entry-text italic opacity-80 animate-pulse"
-        >
-          <span data-i18n="tapToBegin">Tap to begin the celebration</span>
-        </p>
       </div>
     </div>
 
     <!-- ==================== MAIN SITE CONTENT ==================== -->
     <main id="mainContent" class="opacity-0">
       <!-- Hero Section -->
-      <section
+      <section id="heroSection"
         class="min-h-screen relative flex flex-col items-center justify-center overflow-hidden"
       >
         <!-- Background Parallax -->
@@ -494,14 +869,11 @@
           ></div>
         </div>
 
+        <svg class="hero-toran" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C180 20 190 85 360 85S540 20 720 20 900 85 1080 85 1260 20 1440 20" fill="none" stroke="currentColor" stroke-width="3"/><path d="M0 26C180 26 190 91 360 91S540 26 720 26 900 91 1080 91 1260 26 1440 26" fill="none" stroke="#70845f" stroke-width="8" stroke-dasharray="2 13" stroke-linecap="round"/><g fill="#df9b38" stroke="#f0c56e" stroke-width="2"><circle cx="170" cy="48" r="8"/><circle cx="160" cy="57" r="7"/><circle cx="180" cy="57" r="7"/><circle cx="725" cy="43" r="8"/><circle cx="715" cy="52" r="7"/><circle cx="735" cy="52" r="7"/><circle cx="1270" cy="48" r="8"/><circle cx="1260" cy="57" r="7"/><circle cx="1280" cy="57" r="7"/></g><g fill="#84966d" stroke="#d8c58c" stroke-width="1.5"><path d="M80 30Q65 8 82 -8Q99 9 80 30Z"/><path d="M255 64Q239 40 257 24Q274 42 255 64Z"/><path d="M480 55Q464 31 482 15Q499 33 480 55Z"/><path d="M950 57Q934 33 952 17Q969 35 950 57Z"/><path d="M1180 66Q1164 42 1182 26Q1199 44 1180 66Z"/><path d="M1370 30Q1355 8 1372 -8Q1389 9 1370 30Z"/></g></svg>
         <!-- Content -->
-        <div class="relative z-10 text-center px-4 mt-20">
+        <div class="hero-content relative z-10 text-center px-4 mt-20">
           <div class="gsap-hero-reveal transform translate-y-10 opacity-0">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Om_symbol.svg/250px-Om_symbol.svg.png"
-              class="w-16 h-16 mx-auto mb-6 opacity-80 invert filter drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]"
-              alt="Om"
-            />
+            <svg class="cover-ganesha mx-auto mb-4" viewBox="0 0 100 100" fill="none" role="img" aria-label="Gold illustration of Lord Ganesha" data-i18n-aria="ganeshaAlt"><path d="M50 8L58 20L73 20L68 33C80 38 86 48 83 60L74 57C77 69 70 79 60 82L63 92L50 84L37 92L40 82C30 79 23 69 26 57L17 60C14 48 20 38 32 33L27 20L42 20L50 8Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 42C28 35 19 36 15 43C13 49 19 53 28 52M66 42C72 35 81 36 85 43C87 49 81 53 72 52M40 48C43 45 46 45 48 48M52 48C55 45 58 45 60 48M50 51C48 60 43 63 45 69C47 75 58 74 62 68M50 69C52 72 56 72 59 69M34 81H66M39 88H61" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="29" r="3.5" fill="currentColor"/></svg>
           </div>
 
           <p
@@ -510,10 +882,8 @@
             <span data-i18n="togetherFamilies">Together with our families</span>
           </p>
 
-          <h1
-            class="gsap-hero-reveal font-script text-7xl md:text-9xl text-cream mb-6 transform translate-y-10 opacity-0 text-shadow-gold"
-          >
-            <span data-i18n="coupleNames">Vijay Kumar & Soujanya</span>
+          <h1 class="gsap-hero-reveal hero-names font-script text-7xl md:text-9xl text-cream mb-6 transform translate-y-10 opacity-0 text-shadow-gold">
+            <span data-i18n="groomName">Vijay Kumar</span><span class="hero-ampersand" aria-hidden="true">&</span><span data-i18n="brideName">Soujanya</span>
           </h1>
 
           <p
@@ -535,15 +905,11 @@
             </div>
           </div>
 
-          <div
-            class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce"
-          >
-            <i class="fas fa-chevron-down text-gold-500 text-2xl"></i>
-          </div>
         </div>
+        <a href="#welcomeSection" class="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 animate-bounce rounded-full p-3 text-gold-300" aria-label="Scroll to invitation" data-i18n-aria="scrollInvitation"><i class="fas fa-chevron-down text-xl" aria-hidden="true"></i></a>
       </section>
 
-      <section class="bg-cream px-6 py-14 text-center text-royal-900">
+      <section id="welcomeSection" class="section-cream px-6 py-10 text-center">
         <div class="mx-auto max-w-3xl border-y border-gold-500/70 py-8">
           <p class="mb-3 font-script text-3xl text-gold-600" data-i18n="familyWelcomeTitle">
             A Welcome From Our Families
@@ -554,14 +920,14 @@
         </div>
       </section>
 
-      <section id="countdownSection" class="bg-royal-800 px-6 py-12 text-center">
+      <section id="countdownSection" class="section-green px-6 py-10 text-center">
         <h2 class="mb-2 font-serif text-3xl text-gold-400 md:text-4xl" data-i18n="countdownTitle">
           Countdown to the Muhurta
         </h2>
         <p class="mb-8 font-sans text-cream/80" data-i18n="countdownDate">
           1 January 2027 · 12:25 PM
         </p>
-        <div id="countdownClock" class="mx-auto grid max-w-2xl grid-cols-4 gap-3 md:gap-6" aria-label="Wedding countdown">
+        <div id="countdownClock" class="mx-auto grid max-w-2xl grid-cols-4 gap-3 md:gap-6" aria-label="Wedding countdown" data-i18n-aria="countdownTitle">
           <div class="rounded-lg border border-gold-500/40 bg-royal-900/60 px-2 py-4">
             <span id="countdownDays" class="block font-serif text-3xl text-gold-300 md:text-5xl">000</span>
             <span class="mt-2 block text-xs uppercase tracking-wider text-cream/75 md:text-sm" data-i18n="days">Days</span>
@@ -587,7 +953,7 @@
       <!-- Couple Story Section -->
       <section
         id="storySection"
-        class="py-24 bg-cream text-royal-900 relative overflow-hidden"
+        class="section-cream py-14 md:py-16 text-royal-900 relative overflow-hidden"
       >
         <div class="absolute top-0 left-0 w-64 h-64 opacity-10">
           <img
@@ -597,7 +963,7 @@
         </div>
 
         <div class="container mx-auto px-6 relative z-10">
-          <div class="text-center mb-16">
+          <div class="text-center mb-9">
             <h2
               class="font-serif text-4xl md:text-5xl text-royal-900 mb-4 section-title opacity-0"
             >
@@ -613,16 +979,12 @@
             <div
               class="text-center couple-card opacity-0 transform -translate-x-20"
             >
-              <div class="relative w-64 h-64 mx-auto mb-6">
-                <div
-                  class="absolute inset-0 border-4 border-gold-500 rounded-full transform rotate-45"
-                ></div>
-                <div
-                  class="absolute inset-0 border-4 border-royal-900 rounded-full transform -rotate-12"
-                ></div>
+              <div class="couple-photo-frame groom-photo-frame">
                 <img
-                  src="2Z5A9263.JPG.jpeg"
-                  class="w-full h-full object-cover rounded-full shadow-xl transition-transform duration-500 hover:scale-105"
+                  src="groom-bike.jpg"
+                  class="groom-photo"
+                  width="1600"
+                  height="1199"
                   alt="Vijay Kumar"
                   data-i18n-alt="groomPortrait"
                   loading="lazy"
@@ -644,16 +1006,12 @@
             <div
               class="text-center couple-card opacity-0 transform translate-x-20"
             >
-              <div class="relative w-64 h-64 mx-auto mb-6">
-                <div
-                  class="absolute inset-0 border-4 border-gold-500 rounded-full transform -rotate-45"
-                ></div>
-                <div
-                  class="absolute inset-0 border-4 border-royal-900 rounded-full transform rotate-12"
-                ></div>
+              <div class="couple-photo-frame bride-photo-frame">
                 <img
-                  src="2Z5A9441.JPG.jpeg"
-                  class="w-full h-full object-cover rounded-full shadow-xl transition-transform duration-500 hover:scale-105"
+                  src="bride-bike.jpg"
+                  class="bride-photo"
+                  width="780"
+                  height="1040"
                   alt="Soujanya"
                   data-i18n-alt="bridePortrait"
                   loading="lazy"
@@ -678,22 +1036,22 @@
         </div>
       </section>
 
-      <section class="bg-royal-900 px-6 py-20">
+      <section id="gallerySection" class="section-green px-5 py-12 md:py-16">
         <div class="container mx-auto max-w-6xl">
-          <div class="mb-10 text-center">
+          <div class="mb-6 text-center">
             <h2 class="font-serif text-4xl text-gold-400 md:text-5xl" data-i18n="galleryTitle">
               Our Moments
             </h2>
             <div class="mx-auto mt-4 h-1 w-24 rounded-full bg-gold-500"></div>
           </div>
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div id="gallerySlider" class="gallery-slider" role="region" aria-label="Our Moments" data-i18n-aria="galleryTitle">
             <img
               src="2Z5A9263.JPG.jpeg"
               alt="Vijay Kumar and Soujanya, photo one"
               data-i18n-alt="galleryPhotoOne"
               loading="lazy"
               decoding="async"
-              class="h-80 w-full rounded-xl border border-gold-500/40 object-cover shadow-xl transition-transform duration-500 hover:scale-[1.02]"
+              class="gallery-slide rounded-xl border border-gold-500/40 shadow-xl"
             />
             <img
               src="2Z5A9441.JPG.jpeg"
@@ -701,7 +1059,7 @@
               data-i18n-alt="galleryPhotoTwo"
               loading="lazy"
               decoding="async"
-              class="h-80 w-full rounded-xl border border-gold-500/40 object-cover shadow-xl transition-transform duration-500 hover:scale-[1.02]"
+              class="gallery-slide rounded-xl border border-gold-500/40 shadow-xl"
             />
             <img
               src="2Z5A9196.JPG.jpeg"
@@ -709,22 +1067,23 @@
               data-i18n-alt="galleryPhotoThree"
               loading="lazy"
               decoding="async"
-              class="h-80 w-full rounded-xl border border-gold-500/40 object-cover shadow-xl transition-transform duration-500 hover:scale-[1.02] sm:col-span-2 sm:mx-auto sm:max-w-xl lg:col-span-1 lg:max-w-none"
+              class="gallery-slide rounded-xl border border-gold-500/40 shadow-xl"
             />
           </div>
+          <p class="mt-2 text-center text-sm text-cream" data-i18n="gallerySwipeHint">Swipe to see all photos</p>
         </div>
       </section>
 
       <!-- Wedding Timeline -->
-      <section class="py-24 bg-royal-900 relative">
+      <section class="section-cream py-12 md:py-16 relative">
         <div class="container mx-auto px-4">
-          <div class="text-center mb-20">
+          <div class="text-center mb-10">
             <h2
-              class="font-serif text-4xl md:text-5xl text-gold-400 mb-2 section-title opacity-0"
+              class="font-serif text-4xl md:text-5xl text-royal-900 mb-2 section-title opacity-0"
             >
               <span data-i18n="weddingEvents">Wedding Events</span>
             </h2>
-            <p class="font-sans text-cream opacity-70">
+            <p class="font-sans text-royal-800">
               <span data-i18n="eventIntro">A celebration of love and tradition</span>
             </p>
           </div>
@@ -743,16 +1102,16 @@
               <div
                 class="w-full md:w-[45%] mb-8 md:mb-0 text-left md:text-right pr-0 md:pr-12 pl-12 md:pl-0 order-1"
               >
-                <h3 class="font-serif text-3xl text-gold-400 mb-2">
+                <h3 class="font-serif text-3xl text-royal-900 mb-2">
                   <span data-i18n="sangeet">Sangeet Ceremony</span>
                 </h3>
-                <p class="font-sans text-gold-200 text-lg mb-1">
+                <p class="font-sans text-royal-800 text-lg mb-1">
                   <span data-i18n="sangeetDate">Dec 31, 2026 | 7:00 PM</span>
                 </p>
-                <p class="text-cream opacity-80 text-sm">
+                <p class="text-royal-800 text-sm">
                   <span data-i18n="venueAddress">Shri Raghavendra Swamy Kalyana Mantapa, Vikrampur, Athani, Belagavi</span>
                 </p>
-                <p class="text-xs text-gold-500 mt-2 uppercase tracking-widest">
+                <p class="text-xs text-royal-800 mt-2 uppercase tracking-widest">
                   <span data-i18n="sangeetCaption">Music, joy, and celebration</span>
                 </p>
               </div>
@@ -763,12 +1122,12 @@
               </div>
               <div class="w-full md:w-[45%] pl-12 md:pl-12 order-3">
                 <div
-                  class="bg-royal-800 p-6 rounded-lg border border-gold-600/30 hover:border-gold-500 transition-colors duration-300 shadow-lg group"
+              class="bg-royal-900 p-5 rounded-lg border-2 border-gold-500 shadow-lg group"
                 >
                   <i
-                    class="fas fa-music text-4xl text-gold-500 mb-4 group-hover:scale-110 transition-transform block"
+                    class="event-icon fas fa-music text-xl group-hover:scale-110 transition-transform"
                   ></i>
-                  <p class="text-sm text-cream opacity-80 italic" data-i18n="sangeetQuote">
+                  <p class="text-sm text-cream italic" data-i18n="sangeetQuote">
                     An evening filled with music and happiness.
                   </p>
                 </div>
@@ -782,16 +1141,16 @@
               <div
                 class="w-full md:w-[45%] mb-8 md:mb-0 text-left md:text-right pr-0 md:pr-12 pl-12 md:pl-0 order-1"
               >
-                <h3 class="font-serif text-3xl text-gold-400 mb-2">
+                <h3 class="font-serif text-3xl text-royal-900 mb-2">
                   <span data-i18n="haldi">Haldi Ceremony</span>
                 </h3>
-                <p class="font-sans text-gold-200 text-lg mb-1">
+                <p class="font-sans text-royal-800 text-lg mb-1">
                   <span data-i18n="haldiDate">Dec 31, 2026 | 9:00 PM</span>
                 </p>
-                <p class="text-cream opacity-80 text-sm">
+                <p class="text-royal-800 text-sm">
                   <span data-i18n="venueAddress">Shri Raghavendra Swamy Kalyana Mantapa, Vikrampur, Athani, Belagavi</span>
                 </p>
-                <p class="text-xs text-gold-500 mt-2 uppercase tracking-widest">
+                <p class="text-xs text-royal-800 mt-2 uppercase tracking-widest">
                   <span data-i18n="haldiCaption">A joyful tradition</span>
                 </p>
               </div>
@@ -802,12 +1161,12 @@
               </div>
               <div class="w-full md:w-[45%] pl-12 md:pl-12 order-3">
                 <div
-                  class="bg-royal-800 p-6 rounded-lg border border-gold-600/30 hover:border-gold-500 transition-colors duration-300 shadow-lg group"
+                  class="bg-royal-900 p-5 rounded-lg border-2 border-gold-500 shadow-lg group"
                 >
                   <i
-                    class="fas fa-sun text-4xl text-gold-500 mb-4 group-hover:scale-110 transition-transform block"
+                    class="event-icon fas fa-sun text-xl group-hover:scale-110 transition-transform"
                   ></i>
-                  <p class="text-sm text-cream opacity-80 italic" data-i18n="haldiQuote">
+                  <p class="text-sm text-cream italic" data-i18n="haldiQuote">
                     Blessings, color, and togetherness.
                   </p>
                 </div>
@@ -822,12 +1181,12 @@
                 class="w-full md:w-[45%] order-3 md:order-1 pl-12 md:pl-0 md:pr-12"
               >
                 <div
-                  class="bg-gradient-to-br from-gold-600 to-gold-400 p-6 rounded-lg shadow-2xl group text-right md:text-left transform scale-105 border-2 border-white/20"
+                  class="bg-royal-900 p-5 rounded-lg border-2 border-gold-500 shadow-lg group text-right md:text-left"
                 >
                   <i
-                    class="fas fa-dove text-4xl text-royal-900 mb-4 group-hover:scale-110 transition-transform block"
+                    class="event-icon fas fa-dove text-xl group-hover:scale-110 transition-transform"
                   ></i>
-                  <p class="text-sm text-royal-900 font-bold italic" data-i18n="weddingQuote">
+                  <p class="text-sm text-cream italic" data-i18n="weddingQuote">
                     The Royal Union.
                   </p>
                 </div>
@@ -840,14 +1199,14 @@
               <div
                 class="w-full md:w-[45%] mb-8 md:mb-0 text-left pl-12 order-1 md:order-3"
               >
-                <h3 class="font-serif text-4xl text-white mb-2" data-i18n="weddingTitle">The Wedding</h3>
-                <p class="font-sans text-gold-300 text-lg mb-1">
+                <h3 class="font-serif text-4xl text-royal-900 mb-2" data-i18n="weddingTitle">Muhurtham</h3>
+                <p class="font-sans text-royal-800 text-lg mb-1">
                   <span data-i18n="weddingDate">Jan 1, 2027 | 12:25 PM</span>
                 </p>
-                <p class="text-cream opacity-80 text-sm">
+                <p class="text-royal-800 text-sm">
                   <span data-i18n="venueAddress">Shri Raghavendra Swamy Kalyana Mantapa, Vikrampur, Athani, Belagavi</span>
                 </p>
-                <p class="text-xs text-gold-500 mt-2 uppercase tracking-widest">
+                <p class="text-xs text-royal-800 mt-2 uppercase tracking-widest">
                   <span data-i18n="weddingCaption">Destiny’s Knot</span>
                 </p>
               </div>
@@ -857,13 +1216,13 @@
       </section>
 
       <!-- Family & Venue Section (Grid) -->
-      <section class="py-24 bg-cream text-royal-900">
+      <section class="section-green py-12 md:py-16">
         <div class="container mx-auto px-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
             <!-- Family -->
             <div class="venue-card opacity-0 transform translate-y-10">
               <div
-                class="text-center border-4 border-double border-gold-500 p-10 h-full relative"
+                class="text-center border-2 border-double border-gold-500 bg-cream text-royal-900 p-7 h-full relative rounded-lg"
               >
                 <div
                   class="absolute top-0 left-0 text-gold-500 text-4xl -mt-6 -ml-4"
@@ -915,12 +1274,15 @@
                   class="w-full h-64 bg-gray-200 mb-4 relative overflow-hidden group rounded"
                 >
                   <iframe
-                    src="https://www.google.com/maps?q=Shri+Raghavendra+Swamy+Kalyana+Mantapa,+Vikrampur,+Athani,+Belagavi&output=embed"
+                    src="https://maps.google.com/maps?q=Shri%20Raghavendra%20Swamy%20Kalyana%20Mantapa%2C%20Vikrampur%2C%20Athani%2C%20Belagavi&z=15&output=embed"
                     width="100%"
                     height="100%"
                     style="border: 0"
                     allowfullscreen=""
                     loading="lazy"
+                    title="Map to Shri Raghavendra Swamy Kalyana Mantapa, Vikrampur, Athani"
+                    data-i18n-title="venueMapTitle"
+                    referrerpolicy="no-referrer-when-downgrade"
                   ></iframe>
                   <div
                     class="absolute inset-0 bg-gold-500/10 pointer-events-none group-hover:bg-transparent transition-colors"
@@ -945,19 +1307,17 @@
         </div>
       </section>
 
-      <!-- RSVP Section -->
-
-      <footer class="bg-black text-center py-10 border-t border-royal-800">
+      <footer class="section-green text-center py-8 px-5 border-t border-gold-500/50">
         <h2 class="font-script text-4xl text-gold-500 mb-4">
           <span data-i18n="coupleNames">Vijay Kumar & Soujanya</span>
         </h2>
-        <p class="text-gray-500 text-sm uppercase tracking-widest">
+        <p class="text-cream text-sm uppercase tracking-widest">
           #VijayKumarSoujanyaWedding
         </p>
-        <p class="text-gray-700 text-sm mt-8">
-          Designed with ❤️
-          <span class="text-gold-500 font-script text-4xl">Sam</span>
+        <p class="text-cream text-base mt-5" data-i18n="closingMessage">
+          With the blessings of our families, thank you for sharing our joy.
         </p>
+        <p class="text-gold-300 text-sm mt-2" data-i18n="closingFamilies">With love, the Kamatagi and Mangasuli families</p>
       </footer>
     </main>
 
@@ -967,10 +1327,23 @@
         en: {
           pageTitle: "Wedding Invitation | Vijay Kumar & Soujanya",
           chooseLanguage: "Choose language",
+          coverKicker: "A Joyous Wedding",
+          coverInviteLine: "Together with our families, we invite you",
+          coverDate: "1 January 2027",
+          coverCity: "Vikrampur • Athani • Belagavi",
+          tapToBegin: "Tap to begin",
+          openInvitationAria: "Open the wedding invitation for Vijay Kumar and Soujanya",
+          scrollInvitation: "Scroll to the welcome message",
+          ganeshaAlt: "Gold illustration of Lord Ganesha",
+          venueMapTitle: "Map to Shri Raghavendra Swamy Kalyana Mantapa, Vikrampur, Athani",
+          gallerySwipeHint: "Swipe to see all photos",
+          closingMessage: "With the blessings of our families, thank you for sharing our joy.",
+          closingFamilies: "With love, the Kamatagi and Mangasuli families",
+          muteMusic: "Mute wedding music",
+          playMusic: "Play wedding music",
           invited: "You Are Invited",
           coupleNames: "Vijay Kumar & Soujanya",
           openInvitation: "Open Invitation",
-          tapToBegin: "Tap to begin the celebration",
           togetherFamilies: "Together with our families",
           heroInvite: "Invite you to join us in the celebration of our love",
           heroDate: "JANUARY 1, 2027",
@@ -998,8 +1371,8 @@
           galleryPhotoOne: "Vijay Kumar and Soujanya, photo one",
           galleryPhotoTwo: "Vijay Kumar and Soujanya, photo two",
           galleryPhotoThree: "Vijay Kumar and Soujanya, photo three",
-          groomPortrait: "Portrait of Vijay Kumar",
-          bridePortrait: "Portrait of Soujanya",
+          groomPortrait: "Vijay Kumar with his motorcycle",
+          bridePortrait: "Soujanya with her motorcycle",
           weddingEvents: "Wedding Events",
           eventIntro: "A celebration of love and tradition",
           sangeet: "Sangeet Ceremony",
@@ -1010,7 +1383,7 @@
           haldiDate: "Dec 31, 2026 | 9:00 PM",
           haldiCaption: "A joyful tradition",
           haldiQuote: "Blessings, color, and togetherness.",
-          weddingTitle: "The Wedding",
+          weddingTitle: "Muhurtham",
           weddingDate: "Jan 1, 2027 | 12:25 PM",
           weddingCaption: "Destiny’s Knot",
           weddingQuote: "The Royal Union.",
@@ -1026,10 +1399,23 @@
         kn: {
           pageTitle: "ವಿವಾಹ ಆಮಂತ್ರಣ | ವಿಜಯ ಕುಮಾರ ಮತ್ತು ಸೌಜನ್ಯ",
           chooseLanguage: "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+          coverKicker: "ಶುಭ ವಿವಾಹ",
+          coverInviteLine: "ನಮ್ಮ ಕುಟುಂಬಗಳೊಂದಿಗೆ, ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ",
+          coverDate: "1 ಜನವರಿ 2027",
+          coverCity: "ವಿಕ್ರಮಪುರ • ಅಥಣಿ • ಬೆಳಗಾವಿ",
+          tapToBegin: "ಸಂಭ್ರಮ ಆರಂಭಿಸಲು ಸ್ಪರ್ಶಿಸಿ",
+          openInvitationAria: "ವಿಜಯ ಕುಮಾರ ಮತ್ತು ಸೌಜನ್ಯ ಅವರ ವಿವಾಹ ಆಮಂತ್ರಣ ತೆರೆಯಿರಿ",
+          scrollInvitation: "ಸ್ವಾಗತ ಸಂದೇಶಕ್ಕೆ ಕೆಳಗೆ ಸರಿಸಿ",
+          ganeshaAlt: "ಶ್ರೀ ಗಣೇಶರ ಚಿನ್ನದ ಚಿತ್ರ",
+          venueMapTitle: "ವಿಕ್ರಮಪುರ, ಅಥಣಿಯ ಶ್ರೀ ರಾಘವೇಂದ್ರ ಸ್ವಾಮಿ ಕಲ್ಯಾಣ ಮಂಟಪದ ನಕ್ಷೆ",
+          gallerySwipeHint: "ಎಲ್ಲಾ ಚಿತ್ರಗಳನ್ನು ನೋಡಲು ಸ್ವೈಪ್ ಮಾಡಿ",
+          closingMessage: "ಕುಟುಂಬದವರ ಆಶೀರ್ವಾದದೊಂದಿಗೆ, ನಮ್ಮ ಸಂತೋಷದಲ್ಲಿ ಪಾಲ್ಗೊಂಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು.",
+          closingFamilies: "ಪ್ರೀತಿಯಿಂದ, ಕಮತಗಿ ಮತ್ತು ಮಂಗಸೂಳಿ ಕುಟುಂಬದವರು",
+          muteMusic: "ವಿವಾಹ ಸಂಗೀತವನ್ನು ಮೌನಗೊಳಿಸಿ",
+          playMusic: "ವಿವಾಹ ಸಂಗೀತವನ್ನು ಪ್ಲೇ ಮಾಡಿ",
           invited: "ನಿಮಗೆ ಆತ್ಮೀಯ ಆಹ್ವಾನ",
           coupleNames: "ವಿಜಯ ಕುಮಾರ ಮತ್ತು ಸೌಜನ್ಯ",
           openInvitation: "ಆಮಂತ್ರಣ ತೆರೆಯಿರಿ",
-          tapToBegin: "ಸಂಭ್ರಮವನ್ನು ಆರಂಭಿಸಲು ಸ್ಪರ್ಶಿಸಿ",
           togetherFamilies: "ನಮ್ಮ ಕುಟುಂಬಗಳೊಂದಿಗೆ",
           heroInvite: "ನಮ್ಮ ವಿವಾಹ ಸಂಭ್ರಮದಲ್ಲಿ ಭಾಗವಹಿಸಲು ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ",
           heroDate: "1 ಜನವರಿ, 2027",
@@ -1057,8 +1443,8 @@
           galleryPhotoOne: "ವಿಜಯ ಕುಮಾರ ಮತ್ತು ಸೌಜನ್ಯ ಅವರ ಚಿತ್ರ ಒಂದು",
           galleryPhotoTwo: "ವಿಜಯ ಕುಮಾರ ಮತ್ತು ಸೌಜನ್ಯ ಅವರ ಚಿತ್ರ ಎರಡು",
           galleryPhotoThree: "ವಿಜಯ ಕುಮಾರ ಮತ್ತು ಸೌಜನ್ಯ ಅವರ ಚಿತ್ರ ಮೂರು",
-          groomPortrait: "ವಿಜಯ ಕುಮಾರ ಅವರ ಭಾವಚಿತ್ರ",
-          bridePortrait: "ಸೌಜನ್ಯ ಅವರ ಭಾವಚಿತ್ರ",
+          groomPortrait: "ವಿಜಯ ಕುಮಾರ ಅವರು ತಮ್ಮ ಮೋಟಾರ್‌ಸೈಕಲ್ ಜೊತೆ",
+          bridePortrait: "ಸೌಜನ್ಯ ಅವರು ತಮ್ಮ ಮೋಟಾರ್‌ಸೈಕಲ್ ಜೊತೆ",
           weddingEvents: "ವಿವಾಹ ಸಮಾರಂಭಗಳು",
           eventIntro: "ಪ್ರೀತಿ ಮತ್ತು ಸಂಪ್ರದಾಯದ ಸಂಭ್ರಮ",
           sangeet: "ಸಂಗೀತ ಸಮಾರಂಭ",
@@ -1069,7 +1455,7 @@
           haldiDate: "31 ಡಿಸೆಂಬರ್ 2026 | ರಾತ್ರಿ 9:00",
           haldiCaption: "ಸಂತಸದ ಸಂಪ್ರದಾಯ",
           haldiQuote: "ಆಶೀರ್ವಾದ, ಅರಿಶಿನ ಮತ್ತು ಒಗ್ಗಟ್ಟಿನ ಸಂಭ್ರಮ.",
-          weddingTitle: "ವಿವಾಹ ಸಮಾರಂಭ",
+          weddingTitle: "ಮುಹೂರ್ತ",
           weddingDate: "1 ಜನವರಿ 2027 | ಮಧ್ಯಾಹ್ನ 12:25",
           weddingCaption: "ವಿವಾಹದ ಶುಭ ಬಂಧನ",
           weddingQuote: "ಶುಭ ಮಂಗಳದ ಬಂಧನ.",
@@ -1086,6 +1472,8 @@
 
       let currentLanguage = "en";
       let storyTypingStarted = false;
+      let isPlaying = false;
+      const musicControl = document.getElementById("musicControl");
 
       // ==================== GSAP ANIMATIONS ====================
       gsap.registerPlugin(ScrollTrigger, TextPlugin);
@@ -1097,6 +1485,9 @@
         document
           .getElementById("languageToggle")
           .setAttribute("aria-label", translations[language].chooseLanguage);
+        document.querySelectorAll("[data-language-group]").forEach((group) => {
+          group.setAttribute("aria-label", translations[language].chooseLanguage);
+        });
 
         document.querySelectorAll("[data-i18n]").forEach((element) => {
           if (element.id === "storyTypewriter" && !storyTypingStarted) return;
@@ -1107,6 +1498,20 @@
         document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
           element.alt = translations[language][element.dataset.i18nAlt];
         });
+
+        document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+          element.setAttribute(
+            "aria-label",
+            translations[language][element.dataset.i18nAria],
+          );
+        });
+        document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+          element.title = translations[language][element.dataset.i18nTitle];
+        });
+        musicControl.setAttribute(
+          "aria-label",
+          translations[language][isPlaying ? "muteMusic" : "playMusic"],
+        );
 
         document.querySelectorAll("[data-language]").forEach((button) => {
           const active = button.dataset.language === language;
@@ -1228,9 +1633,7 @@
       const curtainLayer = document.getElementById("curtainLayer");
       const mainContent = document.getElementById("mainContent");
       const audio = document.getElementById("weddingMusic");
-      const musicControl = document.getElementById("musicControl");
       const musicIcon = document.getElementById("musicIcon");
-      let isPlaying = false;
 
       // Intro Animation for Button
       gsap.to(".entry-text", {
@@ -1245,13 +1648,18 @@
       // Open Interaction
       openBtn.addEventListener("click", () => {
         openBtn.disabled = true;
+        document.getElementById("languageToggle").hidden = true;
         // 1. Play Music
-        audio.volume = 0.5;
+        audio.volume = 0.24;
         audio
           .play()
           .then(() => {
             isPlaying = true;
             musicControl.classList.remove("hidden");
+            musicControl.setAttribute(
+              "aria-label",
+              translations[currentLanguage].muteMusic,
+            );
           })
           .catch((e) => console.log("Audio play failed", e));
 
@@ -1259,14 +1667,28 @@
         const openTl = gsap.timeline({
           onComplete: () => {
             curtainLayer.style.display = "none";
+            musicControl.classList.remove("hidden");
+            musicControl.setAttribute(
+              "aria-label",
+              translations[currentLanguage][isPlaying ? "muteMusic" : "playMusic"],
+            );
             if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
               createParticles();
-              createPetals();
             }
             runHeroAnimations();
             setTimeout(startAutoScroll, 3500);
           },
         });
+        openTl.call(
+          () => {
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              createPetals();
+            }
+          },
+          [],
+          0.35,
+        );
+        openTl.addLabel("open", 0.35);
 
         // A. Fade out button container
         openTl.to("#entryContent", {
@@ -1330,14 +1752,22 @@
       musicControl.addEventListener("click", () => {
         if (isPlaying) {
           audio.pause();
-          musicIcon.classList.remove("fa-music");
-          musicIcon.classList.add("fa-volume-mute");
+          musicIcon.classList.remove("fa-volume-high");
+          musicIcon.classList.add("fa-volume-xmark");
           musicControl.classList.remove("animate-pulse");
+          musicControl.setAttribute(
+            "aria-label",
+            translations[currentLanguage].playMusic,
+          );
         } else {
           audio.play();
-          musicIcon.classList.add("fa-music");
-          musicIcon.classList.remove("fa-volume-mute");
+          musicIcon.classList.add("fa-volume-high");
+          musicIcon.classList.remove("fa-volume-xmark");
           musicControl.classList.add("animate-pulse");
+          musicControl.setAttribute(
+            "aria-label",
+            translations[currentLanguage].muteMusic,
+          );
         }
         isPlaying = !isPlaying;
       });
