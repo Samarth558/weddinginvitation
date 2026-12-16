@@ -538,16 +538,22 @@
 
       .cover-tap-hint {
         position: absolute;
-        right: 1rem;
+        left: 50%;
         bottom: 1.8rem;
-        left: 1rem;
+        width: max-content;
+        max-width: calc(100% - 2rem);
         margin: 0;
-        color: #856c3e;
+        padding: 0.5rem 1.1rem;
+        border: 1px solid #c9ad70;
+        border-radius: 9999px;
+        background: rgba(52, 72, 59, 0.94);
+        color: #fff4d4;
         font-family: "Cormorant Garamond", serif;
-        font-size: 1rem;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        text-shadow: 0 1px rgba(255,255,255,.75);
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-shadow: 0 1px rgba(0, 0, 0, 0.25);
+        transform: translateX(-50%);
       }
 
       .cover-toran {
@@ -641,7 +647,7 @@
 
         .cover-tap-hint {
           bottom: 1.35rem;
-          font-size: 0.9rem;
+          font-size: 0.95rem;
         }
 
         .cover-side-lamp {
