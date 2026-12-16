@@ -483,6 +483,43 @@
         </div>
       </section>
 
+      <section class="bg-royal-900 px-6 py-20">
+        <div class="container mx-auto max-w-6xl">
+          <div class="mb-10 text-center">
+            <h2 class="font-serif text-4xl text-gold-400 md:text-5xl" data-i18n="galleryTitle">
+              Our Moments
+            </h2>
+            <div class="mx-auto mt-4 h-1 w-24 rounded-full bg-gold-500"></div>
+          </div>
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <img
+              src="2Z5A9263.JPG.jpeg"
+              alt="Vijay Kumar and Soujanya, photo one"
+              data-i18n-alt="galleryPhotoOne"
+              loading="lazy"
+              decoding="async"
+              class="h-80 w-full rounded-xl border border-gold-500/40 object-cover shadow-xl transition-transform duration-500 hover:scale-[1.02]"
+            />
+            <img
+              src="2Z5A9441.JPG.jpeg"
+              alt="Vijay Kumar and Soujanya, photo two"
+              data-i18n-alt="galleryPhotoTwo"
+              loading="lazy"
+              decoding="async"
+              class="h-80 w-full rounded-xl border border-gold-500/40 object-cover shadow-xl transition-transform duration-500 hover:scale-[1.02]"
+            />
+            <img
+              src="2Z5A9196.JPG.jpeg"
+              alt="Vijay Kumar and Soujanya, photo three"
+              data-i18n-alt="galleryPhotoThree"
+              loading="lazy"
+              decoding="async"
+              class="h-80 w-full rounded-xl border border-gold-500/40 object-cover shadow-xl transition-transform duration-500 hover:scale-[1.02] sm:col-span-2 sm:mx-auto sm:max-w-xl lg:col-span-1 lg:max-w-none"
+            />
+          </div>
+        </div>
+      </section>
+
       <!-- Wedding Timeline -->
       <section class="py-24 bg-royal-900 relative">
         <div class="container mx-auto px-4">
@@ -761,6 +798,10 @@
             "Daughter of Smt. Sunita and Late Shri Mallappa Mangasuli",
           storyText:
             "With the blessings of our families, we begin a new chapter together. We are grateful to celebrate this special day with you.",
+          galleryTitle: "Our Moments",
+          galleryPhotoOne: "Vijay Kumar and Soujanya, photo one",
+          galleryPhotoTwo: "Vijay Kumar and Soujanya, photo two",
+          galleryPhotoThree: "Vijay Kumar and Soujanya, photo three",
           weddingEvents: "Wedding Events",
           eventIntro: "A celebration of love and tradition",
           sangeet: "Sangeet Ceremony",
@@ -814,6 +855,10 @@
             "ಶ್ರೀಮತಿ ಸುನಿತಾ ಮತ್ತು ದಿ. ಶ್ರೀ ಮಲ್ಲಪ್ಪ ಮಂಗಸೂಳಿ ಅವರ ಸುಪುತ್ರಿ",
           storyText:
             "ಕುಟುಂಬದವರ ಆಶೀರ್ವಾದದೊಂದಿಗೆ ನಾವು ಜೀವನದ ಹೊಸ ಅಧ್ಯಾಯವನ್ನು ಆರಂಭಿಸುತ್ತಿದ್ದೇವೆ. ನಮ್ಮ ಈ ವಿಶೇಷ ದಿನವನ್ನು ನಿಮ್ಮೊಂದಿಗೆ ಆಚರಿಸಲು ನಮಗೆ ಸಂತೋಷವಾಗುತ್ತದೆ.",
+          galleryTitle: "ನಮ್ಮ ಸವಿನೆನಪುಗಳು",
+          galleryPhotoOne: "ವಿಜಯ ಕುಮಾರ ಮತ್ತು ಸೌಜನ್ಯ ಅವರ ಚಿತ್ರ ಒಂದು",
+          galleryPhotoTwo: "ವಿಜಯ ಕುಮಾರ ಮತ್ತು ಸೌಜನ್ಯ ಅವರ ಚಿತ್ರ ಎರಡು",
+          galleryPhotoThree: "ವಿಜಯ ಕುಮಾರ ಮತ್ತು ಸೌಜನ್ಯ ಅವರ ಚಿತ್ರ ಮೂರು",
           weddingEvents: "ವಿವಾಹ ಸಮಾರಂಭಗಳು",
           eventIntro: "ಪ್ರೀತಿ ಮತ್ತು ಸಂಪ್ರದಾಯದ ಸಂಭ್ರಮ",
           sangeet: "ಸಂಗೀತ ಸಮಾರಂಭ",
@@ -857,6 +902,10 @@
           if (element.id === "storyTypewriter" && !storyTypingStarted) return;
           if (element.id === "storyTypewriter") gsap.killTweensOf(element);
           element.textContent = translations[language][element.dataset.i18n];
+        });
+
+        document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+          element.alt = translations[language][element.dataset.i18nAlt];
         });
 
         document.querySelectorAll("[data-language]").forEach((button) => {
