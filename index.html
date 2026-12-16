@@ -730,8 +730,8 @@
     </div>
 
     <!-- Audio Player -->
-    <audio id="weddingMusic" loop preload="none">
-      <source src="Kesariya.mpeg" type="audio/mpeg" />
+    <audio id="weddingMusic" loop preload="auto">
+      <source src="wedding-music.mp3" type="audio/mpeg" />
     </audio>
     <button id="musicControl" type="button" aria-label="Mute music" data-i18n-aria="muteMusic" aria-controls="weddingMusic" class="hidden flex items-center justify-center rounded-full transition-transform duration-300 hover:scale-105">
       <i id="musicIcon" class="fas fa-volume-high" aria-hidden="true"></i>
@@ -1625,9 +1625,7 @@
         );
       };
 
-      function startMusicFromTap() {
-        audio.volume = 0.24;
-        const playRequest = audio.play();
+      function trackMusicPlayback(playRequest) {
         if (playRequest) {
           playRequest.then(() => {
             isPlaying = true;
@@ -1639,11 +1637,17 @@
         }
       }
 
+      function startMusicFromTap() {
+        audio.volume = 0.24;
+        trackMusicPlayback(audio.play());
+      }
+
       // Open Interaction
       openBtn.addEventListener("click", () => {
         openBtn.disabled = true;
         document.getElementById("languageToggle").hidden = true;
-        startMusicFromTap();
+        audio.volume = 0.24;
+        trackMusicPlayback(audio.play());
         musicControl.classList.remove("hidden");
 
         mainContent.classList.add("is-open");
