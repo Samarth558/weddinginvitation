@@ -542,8 +542,15 @@
         100% { transform: scale(1.38); opacity: 0; }
       }
 
+      @keyframes tap-hint-pop {
+        0%, 34%, 100% { transform: translateX(-50%) scale(1); }
+        8%, 24% { transform: translateX(-50%) translateY(-7px) scale(1.08); }
+        16%, 32% { transform: translateX(-50%) scale(1); }
+      }
+
       @media (prefers-reduced-motion: no-preference) {
         .cover-seal::before { animation: seal-pulse 1.7s ease-out infinite; }
+        .cover-tap-hint { animation: tap-hint-pop 2.8s ease-in-out infinite; }
       }
 
       .cover-seal:hover,
@@ -564,21 +571,21 @@
         bottom: 1.8rem;
         width: max-content;
         max-width: calc(100% - 2rem);
-        min-height: 44px;
+        min-height: 58px;
         margin: 0;
-        padding: 0.65rem 1.25rem;
+        padding: 0.85rem 1.7rem;
         appearance: none;
-        border: 2px solid #f1dfb0;
+        border: 3px solid #f1dfb0;
         border-radius: 9999px;
-        background: linear-gradient(135deg, #e7cf8e, #c9ad70);
-        box-shadow: 0 0 0 2px #a9823f, 0 0 16px rgba(247, 213, 136, 0.56);
+        background: linear-gradient(135deg, #f4df9d, #d4b45f);
+        box-shadow: 0 0 0 3px #a9823f, 0 0 24px rgba(247, 213, 136, 0.82), 0 5px 12px rgba(36, 48, 35, 0.22);
         color: #34483b;
         cursor: pointer;
         font-family: "Cormorant Garamond", serif;
-        font-size: 1.15rem;
+        font-size: clamp(1.25rem, 2.4vw, 1.5rem);
         font-weight: 800;
-        letter-spacing: 0.07em;
-        line-height: 1.1;
+        letter-spacing: 0.09em;
+        line-height: 1.15;
         text-align: center;
         transition: transform 180ms ease, box-shadow 180ms ease;
         transform: translateX(-50%);
@@ -586,8 +593,7 @@
 
       .cover-tap-hint:hover,
       .cover-tap-hint:focus-visible {
-        box-shadow: 0 0 0 3px #a9823f, 0 0 22px rgba(247, 213, 136, 0.78);
-        transform: translateX(-50%) scale(1.04);
+        box-shadow: 0 0 0 4px #a9823f, 0 0 30px rgba(247, 213, 136, 0.95), 0 6px 14px rgba(36, 48, 35, 0.28);
       }
 
       .cover-tap-hint:focus-visible {
@@ -686,7 +692,9 @@
 
         .cover-tap-hint {
           bottom: 1.35rem;
-          font-size: 0.95rem;
+          min-height: 54px;
+          padding: 0.75rem 1.45rem;
+          font-size: clamp(1.1rem, 4.7vw, 1.3rem);
         }
 
         .cover-side-lamp {
@@ -1386,7 +1394,7 @@
           coverInviteLine: "Together with our families, we invite you",
           coverDate: "1 January 2027",
           coverCity: "Vikrampur • Athani • Belagavi",
-          tapToBegin: "Tap to begin",
+          tapToBegin: "TAP HERE TO OPEN",
           openInvitationAria: "Open the wedding invitation for Vijay Kumar and Soujanya",
           scrollInvitation: "Scroll to the welcome message",
           ganeshaAlt: "Gold illustration of Lord Ganesha",
@@ -1458,7 +1466,7 @@
           coverInviteLine: "ನಮ್ಮ ಕುಟುಂಬಗಳೊಂದಿಗೆ, ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ",
           coverDate: "1 ಜನವರಿ 2027",
           coverCity: "ವಿಕ್ರಮಪುರ • ಅಥಣಿ • ಬೆಳಗಾವಿ",
-          tapToBegin: "ಸಂಭ್ರಮ ಆರಂಭಿಸಲು ಸ್ಪರ್ಶಿಸಿ",
+          tapToBegin: "ತೆರೆಯಲು ಇಲ್ಲಿ ಸ್ಪರ್ಶಿಸಿ",
           openInvitationAria: "ವಿಜಯ ಕುಮಾರ ಮತ್ತು ಸೌಜನ್ಯ ಅವರ ವಿವಾಹ ಆಮಂತ್ರಣ ತೆರೆಯಿರಿ",
           scrollInvitation: "ಸ್ವಾಗತ ಸಂದೇಶಕ್ಕೆ ಕೆಳಗೆ ಸರಿಸಿ",
           ganeshaAlt: "ಶ್ರೀ ಗಣೇಶರ ಚಿನ್ನದ ಚಿತ್ರ",
