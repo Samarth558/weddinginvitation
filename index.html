@@ -564,18 +564,35 @@
         bottom: 1.8rem;
         width: max-content;
         max-width: calc(100% - 2rem);
+        min-height: 44px;
         margin: 0;
-        padding: 0.5rem 1.1rem;
-        border: 1px solid #c9ad70;
+        padding: 0.65rem 1.25rem;
+        appearance: none;
+        border: 2px solid #f1dfb0;
         border-radius: 9999px;
-        background: rgba(52, 72, 59, 0.94);
-        color: #fff4d4;
+        background: linear-gradient(135deg, #e7cf8e, #c9ad70);
+        box-shadow: 0 0 0 2px #a9823f, 0 0 16px rgba(247, 213, 136, 0.56);
+        color: #34483b;
+        cursor: pointer;
         font-family: "Cormorant Garamond", serif;
-        font-size: 1.1rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-shadow: 0 1px rgba(0, 0, 0, 0.25);
+        font-size: 1.15rem;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        line-height: 1.1;
+        text-align: center;
+        transition: transform 180ms ease, box-shadow 180ms ease;
         transform: translateX(-50%);
+      }
+
+      .cover-tap-hint:hover,
+      .cover-tap-hint:focus-visible {
+        box-shadow: 0 0 0 3px #a9823f, 0 0 22px rgba(247, 213, 136, 0.78);
+        transform: translateX(-50%) scale(1.04);
+      }
+
+      .cover-tap-hint:focus-visible {
+        outline: 3px solid #fff4d4;
+        outline-offset: 5px;
       }
 
       .cover-toran {
@@ -881,7 +898,7 @@
           >
             V &amp; S
           </button>
-          <p class="cover-tap-hint" data-i18n="tapToBegin">Tap to begin</p>
+          <button type="button" class="cover-tap-hint" data-i18n="tapToBegin">Tap to begin</button>
         </div>
       </div>
     </div>
@@ -1695,6 +1712,10 @@
           updateMusicControl();
           window.setTimeout(startAutoScroll, 3500);
         }, 1400);
+      });
+
+      document.querySelector(".cover-tap-hint").addEventListener("click", () => {
+        openBtn.click();
       });
 
       // Music Toggle
