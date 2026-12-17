@@ -505,6 +505,8 @@
       }
 
       .cover-seal {
+        position: relative;
+        isolation: isolate;
         display: grid;
         width: 5.25rem;
         height: 5.25rem;
@@ -514,7 +516,7 @@
         border: 3px double #ead8aa;
         border-radius: 50%;
         background: radial-gradient(circle at 35% 28%, #718a70, #405b47 72%);
-        box-shadow: 0 0 0 4px #c9ad70, 0 0 12px rgba(226, 197, 125, 0.42), 0 4px 10px rgba(21, 39, 26, .2);
+        box-shadow: 0 0 0 4px #d7b65f, 0 0 20px rgba(247, 213, 136, 0.68), 0 4px 10px rgba(21, 39, 26, .2);
         color: #fff4d4;
         cursor: pointer;
         font-family: "Cormorant Garamond", serif;
@@ -522,6 +524,26 @@
         font-weight: 700;
         letter-spacing: 0.08em;
         transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .cover-seal::before {
+        position: absolute;
+        z-index: -1;
+        inset: -11px;
+        border: 2px solid #f0d694;
+        border-radius: 50%;
+        content: "";
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      @keyframes seal-pulse {
+        0% { transform: scale(0.88); opacity: 0.82; }
+        100% { transform: scale(1.38); opacity: 0; }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .cover-seal::before { animation: seal-pulse 1.7s ease-out infinite; }
       }
 
       .cover-seal:hover,
